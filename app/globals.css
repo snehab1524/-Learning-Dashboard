@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Canvas - Deep dark navy-black theme from Nexus Data */
+  --bg-base: #08090c;
+  --bg-surface: #0f111a;
+  --bg-elevated: #161925;
+  --bg-hover: #1e2233;
+
+  /* Accent Palette */
+  /* Primary: Vibrant Neon Magenta / Fuchsia */
+  --accent-primary: #d946ef;
+  /* Secondary: Bright Cyan / Teal */
+  --accent-secondary: #06b6d4;
+  /* Amber/Warning: Vibrant Neon Pinkish Rose */
+  --accent-amber: #f43f5e;
+  /* Soft rose: alert states */
+  --accent-rose: #f43f5e;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-muted: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(217, 70, 239, 0.3);
+
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-muted);
+  border-radius: 9999px;
+}
+
+/* ── Noise grain texture overlay ── */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+/* ── Shimmer skeleton animation ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* ── Glow utility ── */
+.glow-magenta {
+  box-shadow: 0 0 0 1px var(--border-glow), 0 8px 32px rgba(217, 70, 239, 0.12);
+}
+
+/* ── Progress bar fill animation ── */
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+/* ── Premium utilities ── */
+.glass-panel {
+  background: rgba(15, 17, 26, 0.65);
+  backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.glass-panel-glow {
+  background: rgba(15, 17, 26, 0.7);
+  backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid rgba(217, 70, 239, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(217, 70, 239, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.hover-glow-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(217, 70, 239, 0.1),
+    transparent 50%
+  );
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: inherit;
+}
+
+.hover-glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    200px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(217, 70, 239, 0.15),
+    transparent 45%
+  );
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: inherit;
+  filter: blur(8px);
+}
+
+.hover-glow-card:hover::before,
+.hover-glow-card:hover::after {
+  opacity: 1;
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@keyframes coin-spin {
+  0% { transform: rotateY(0deg); }
+  50% { transform: rotateY(180deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+.coin-spin-hover:hover {
+  animation: coin-spin 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
